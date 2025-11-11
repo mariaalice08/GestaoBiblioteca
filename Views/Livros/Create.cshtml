@@ -1,0 +1,30 @@
+﻿@model Livro
+
+<h1>Create Livro</h1>
+<br />
+
+<form asp-action="Create" method="post">
+	<div class="from-group">
+		<label asp-for="Titulo"></label>
+		<input asp-for="Titulo" class="form-control" />
+	</div>
+	<div class="from-group">
+		<label asp-for="Autor"></label>
+		<input asp-for="Autor" class="form-control" />
+	</div>
+	<div class="from-group">
+		<label asp-for="AnoPublicado"></label>
+		<input asp-for="AnoPublicado" class="form-control" />
+	</div>
+	<div class="from-group">
+		<label asp-for="Estoque"></label>
+		<input asp-for="Estoque" class="form-control" />
+	</div>
+	<div class="from-group">
+		<label asp-for="CategoriaId"></label>
+		<select asp-for="CategoriaId" asp-items="ViewBag.Categorias" class="form-control" ></select>
+	</div>
+	<button type="submit" class="btn btn-primary">Salvar</button>
+	<a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>
+

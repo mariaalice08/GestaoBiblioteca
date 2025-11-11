@@ -1,0 +1,38 @@
+﻿@model List<Emprestimo>
+
+<h2>Lista de Empréstimos</h2>
+<a asp-action="Create" class="btn btn-primary">Novo Empréstimo</a>
+
+<br />
+<br />
+<table class="table">
+    <thead>
+        <tr>
+            <th>Aluno</th>
+            <th>Livro</th>
+            <th>Data de Empréstimo</th>
+            <th>Data de Devolução</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.AlunoId</td>
+                <td>@item.LivroId</td>
+                <td>@item.DataEmprestimo.ToShortDateString()</td>
+                <td>@(item.DataDevolucao?.ToShortDateString() ?? "Em andamento")</td>
+                <td>
+					@if (item.DataDevolucao == null)
+					{
+						<a asp-action="Devolver" asp-route-id="@item.Id" class="btn btn-success">Devolver</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-danger">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Excluir</a>
+
+					}
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

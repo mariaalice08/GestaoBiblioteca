@@ -1,0 +1,18 @@
+﻿@model Emprestimo
+
+<h1>Novo Empréstimo</h1>
+
+<form asp-action="Create" method="post">
+    <div class="from-group">
+        <label class="">Aluno</label>
+        <select class="form-control" asp-for="AlunoId" asp-items="ViewBag.Alunos"></select>
+    </div>
+
+    <div class="from-group">
+        <label>Livro</label>
+        <select class="form-control" asp-for="LivroId" asp-items="ViewBag.Livros"></select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Criar</button>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>

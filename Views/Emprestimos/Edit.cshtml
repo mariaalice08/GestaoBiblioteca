@@ -1,0 +1,20 @@
+﻿@model Emprestimo
+
+<h1>Editar Empréstimo</h1>
+<br />
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <label>Aluno</label><br />
+    <select asp-for="AlunoId" asp-items="ViewBag.Alunos"></select><br /><br />
+
+    <label>Livro</label><br />
+    <select asp-for="LivroId" asp-items="ViewBag.Livros"></select><br /><br />
+
+    <label>Data de Devolução</label><br />
+    <input asp-for="DataDevolucao" type="date" /><br /><br />
+
+    <button type="submit" style="background-color:green; color:white; padding:5px;">Salvar</button>
+    <a asp-action="Index" style="background-color:gray; color:white; padding:5px; text-decoration:none;">Voltar</a>
+</form>
